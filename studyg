@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM Study Skills & Cognitive Assessment</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background: #f0f8ff; }
+  h1, h2 { text-align: center; color: #333; }
+  .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+  label { display: block; margin: 5px 0; }
+  input[type=checkbox] { margin-right: 10px; }
+  input[type=number] { width: 50px; margin-left: 10px; }
+  button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; background-color: #0077b6; color: #fff; border: none; border-radius: 5px;}
+  button:hover { background-color: #0096c7; }
+  canvas { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>STEM Study Skills & Cognitive Assessment</h1>
+
+<!-- Study Techniques Section -->
+<div class="section">
+  <h2>Step 1: Select the Study Techniques You Use</h2>
+  <label><input type="checkbox" value="Pomodoro - Short Sessions & Breaks"> Pomodoro - Short Sessions & Breaks</label>
+  <label><input type="checkbox" value="Pomodoro - Use Timers/Apps"> Pomodoro - Use Timers/Apps</label>
+  <label><input type="checkbox" value="Feynman - Explain in Own Words"> Feynman - Explain in Own Words</label>
+  <label><input type="checkbox" value="Feynman - Teach Someone Else"> Feynman - Teach Someone Else</label>
+  <label><input type="checkbox" value="Feynman - Simplify Lessons"> Feynman - Simplify Lessons</label>
+  <label><input type="checkbox" value="Summarization - Recite Terms"> Summarization - Recite Terms</label>
+  <label><input type="checkbox" value="Summarization - Mnemonics"> Summarization - Mnemonics</label>
+  <label><input type="checkbox" value="Summarization - Flashcards"> Summarization - Flashcards</label>
+  <label><input type="checkbox" value="Memorization - Summarize Notes"> Memorization - Summarize Notes</label>
+  <label><input type="checkbox" value="Memorization - Identify Main Ideas"> Memorization - Identify Main Ideas</label>
+  <label><input type="checkbox" value="Memorization - Write Summaries"> Memorization - Write Summaries</label>
+  <label><input type="checkbox" value="Practice Testing - Take Quizzes"> Practice Testing - Take Quizzes</label>
+  <label><input type="checkbox" value="Practice Testing - Mock Exams"> Practice Testing - Mock Exams</label>
+  <label><input type="checkbox" value="Practice Testing - Confidence After Tests"> Practice Testing - Confidence After Tests</label>
+</div>
+
+<!-- Cognitive Skills Section -->
+<div class="section">
+  <h2>Step 2: Rate Your Cognitive Skills (1=Low, 4=High)</h2>
+
+  <h3>Knowledge</h3>
+  <label>Recall Facts/Terms: <input type="number" min="1" max="4" value="3" id="knowledge1"></label>
+  <label>Remember Key Concepts: <input type="number" min="1" max="4" value="3" id="knowledge2"></label>
+
+  <h3>Comprehension</h3>
+  <label>Explain Lessons in Own Words: <input type="number" min="1" max="4" value="3" id="comprehension1"></label>
+  <label>Summarize Main Points: <input type="number" min="1" max="4" value="3" id="comprehension2"></label>
+
+  <h3>Application</h3>
+  <label>Apply Lessons to Real Life/Tasks: <input type="number" min="1" max="4" value="3" id="application1"></label>
+  <label>Use Formulas/Rules Correctly: <input type="number" min="1" max="4" value="3" id="application2"></label>
+
+  <h3>Analysis</h3>
+  <label>Identify Key Components: <input type="number" min="1" max="4" value="3" id="analysis1"></label>
+  <label>Determine Cause & Effect: <input type="number" min="1" max="4" value="3" id="analysis2"></label>
+  <label>Break Down Topics: <input type="number" min="1" max="4" value="3" id="analysis3"></label>
+
+  <h3>Synthesis</h3>
+  <label>Find Patterns/Relationships: <input type="number" min="1" max="4" value="3" id="synthesis1"></label>
+  <label>Combine Info for New Insights: <input type="number" min="1" max="4" value="3" id="synthesis2"></label>
+  <label>Connect Ideas Across Subjects: <input type="number" min="1" max="4" value="3" id="synthesis3"></label>
+
+  <h3>Evaluation</h3>
+  <label>Judge Correctness of Answers: <input type="number" min="1" max="4" value="3" id="evaluation1"></label>
+  <label>Evaluate Accuracy of Info: <input type="number" min="1" max="4" value="3" id="evaluation2"></label>
+  <label>Check Work Accuracy: <input type="number" min="1" max="4" value="3" id="evaluation3"></label>
+
+  <button onclick="calculateResults()">Calculate Results</button>
+</div>
+
+<!-- Results Section -->
+<div class="section">
+  <h2>Your Results</h2>
+  <canvas id="cognitiveChart" width="400" height="200"></canvas>
+  <p id="techniquesUsed"></p>
+  <p id="interpretation"></p>
+</div>
+
+<script>
+function calculateResults() {
+  // Cognitive skill values
+  const skills = {
+    "Knowledge": (parseFloat(document.getElementById("knowledge1").value) + parseFloat(document.getElementById("knowledge2").value)) / 2,
+    "Comprehension": (parseFloat(document.getElementById("comprehension1").value) + parseFloat(document.getElementById("comprehension2").value)) / 2,
+    "Application": (parseFloat(document.getElementById("application1").value) + parseFloat(document.getElementById("application2").value)) / 2,
+    "Analysis": (parseFloat(document.getElementById("analysis1").value) + parseFloat(document.getElementById("analysis2").value) + parseFloat(document.getElementById("analysis3").value)) / 3,
+    "Synthesis": (parseFloat(document.getElementById("synthesis1").value) + parseFloat(document.getElementById("synthesis2").value) + parseFloat(document.getElementById("synthesis3").value)) / 3,
+    "Evaluation": (parseFloat(document.getElementById("evaluation1").value) + parseFloat(document.getElementById("evaluation2").value) + parseFloat(document.getElementById("evaluation3").value)) / 3
+  };
+
+  // Overall composite mean
+  const composite = Object.values(skills).reduce((a,b) => a+b, 0) / Object.values(skills).length;
+
+  // Determine verbal interpretation
+  let interpretation = "";
+  if(composite >= 3.0) interpretation = "High Level of Cognitive Skills";
+  else if(composite >= 2.0) interpretation = "Moderate Level of Cognitive Skills";
+  else interpretation = "Low Level of Cognitive Skills";
+
+  document.getElementById("interpretation").innerHTML = "<strong>Composite Mean: " + composite.toFixed(2) + " → " + interpretation + "</strong>";
+
+  // Get selected study techniques
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  let techniques = [];
+  checkboxes.forEach(cb => { if(cb.checked) techniques.push(cb.value); });
+  document.getElementById("techniquesUsed").innerHTML = "<strong>Study Techniques Used:</strong> " + (techniques.length ? techniques.join(", ") : "None");
+
+  // Create bar chart
+  const ctx = document.getElementById('cognitiveChart').getContext('2d');
+  if(window.cognitiveChart) window.cognitiveChart.destroy(); // remove old chart
+  window.cognitiveChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: Object.keys(skills),
+      datasets: [{
+        label: 'Average Cognitive Skill (1-4)',
+        data: Object.values(skills),
+        backgroundColor: 'royalblue'
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          suggestedMin: 0,
+          suggestedMax: 4
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true }
+      }
+    }
+  });
+}
+</script>
+
+</body>
+</html>
